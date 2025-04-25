@@ -21,7 +21,7 @@ const Index: React.FC = () => {
       <div className="flex-1 flex flex-col items-center justify-center p-6 animate-fade-in">
         <div className="flex items-center justify-center mb-6">
           <Leaf className="h-12 w-12 text-agro-green animate-leaf-sway" />
-          <h1 className="text-3xl font-bold text-agro-green-dark ml-2">Sathyam Agro Guide</h1>
+          <h1 className="text-3xl font-bold text-agro-green-dark ml-2">AgriNex</h1>
         </div>
         
         <p className="text-center text-gray-700 max-w-md mb-8">
@@ -72,7 +72,7 @@ const Index: React.FC = () => {
       </div>
       
       <footer className="py-4 text-center text-sm text-gray-500">
-        Sathyam Agro Guide © 2025
+        AgriNex © 2025
       </footer>
     </div>
   );
