@@ -1,3 +1,4 @@
+
 import type { Config } from "tailwindcss";
 
 export default {
@@ -61,7 +62,31 @@ export default {
 					'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
-				}
+				},
+                // Agriculture theme colors
+                agro: {
+                    green: {
+                        light: '#6FCF97',
+                        DEFAULT: '#4CAF50',
+                        dark: '#388E3C',
+                    },
+                    brown: {
+                        light: '#A18072',
+                        DEFAULT: '#8D6E63',
+                        dark: '#5D4037',
+                    },
+                    blue: {
+                        light: '#64B5F6',
+                        DEFAULT: '#03A9F4',
+                        dark: '#0288D1',
+                    },
+                    yellow: {
+                        light: '#FFE082',
+                        DEFAULT: '#FFC107',
+                        dark: '#FFA000',
+                    },
+                    soil: '#8B4513',
+                },
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
@@ -84,11 +109,40 @@ export default {
 					to: {
 						height: '0'
 					}
-				}
+				},
+                'leaf-sway': {
+                    '0%, 100%': {
+                        transform: 'rotate(-1deg)',
+                    },
+                    '50%': {
+                        transform: 'rotate(1deg)',
+                    },
+                },
+                'grow': {
+                    '0%': {
+                        transform: 'scale(0.98)',
+                        opacity: '0.8',
+                    },
+                    '100%': {
+                        transform: 'scale(1)',
+                        opacity: '1',
+                    },
+                },
+                'fade-in': {
+                    '0%': {
+                        opacity: '0',
+                    },
+                    '100%': {
+                        opacity: '1',
+                    },
+                },
 			},
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
-				'accordion-up': 'accordion-up 0.2s ease-out'
+				'accordion-up': 'accordion-up 0.2s ease-out',
+                'leaf-sway': 'leaf-sway 3s ease-in-out infinite',
+                'grow': 'grow 0.3s ease-out',
+                'fade-in': 'fade-in 0.5s ease-out',
 			}
 		}
 	},
