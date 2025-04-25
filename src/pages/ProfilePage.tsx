@@ -1,7 +1,6 @@
-
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { User, Settings, LogOut, Edit, ChevronRight, HelpCircle, Bell, Language } from "lucide-react";
+import { User, Settings, LogOut, Edit, ChevronRight, HelpCircle, Bell, Languages } from "lucide-react";
 import Header from "@/components/Header";
 import Navigation from "@/components/Navigation";
 import { Button } from "@/components/ui/button";
@@ -105,7 +104,7 @@ const ProfilePage: React.FC = () => {
             <div className="divide-y">
               <div className="flex items-center justify-between p-4">
                 <div className="flex items-center space-x-3">
-                  <Language className="h-5 w-5 text-gray-500" />
+                  <Languages className="h-5 w-5 text-gray-500" />
                   <Label>Language</Label>
                 </div>
                 <Select value={language} onValueChange={handleLanguageChange}>

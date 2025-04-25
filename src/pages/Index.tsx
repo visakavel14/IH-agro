@@ -2,7 +2,7 @@
 import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Leaf } from "lucide-react";
+import { Leaf, Camera, Cloud, Calculator } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 
 const Index: React.FC = () => {
