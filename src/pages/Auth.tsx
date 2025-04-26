@@ -18,18 +18,27 @@ const Auth = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (authType === 'phone') {
-      await signInWithPhone(identifier);
-    } else {
-      await signInWithEmail(identifier);
+    try {
+      if (authType === 'phone') {
+        await signInWithPhone(identifier);
+      } else {
+        await signInWithEmail(identifier);
+      }
+      
+      setShowOtpInput(true);
+    } catch (error) {
+      console.error("Error sending OTP", error);
     }
-    
-    setShowOtpInput(true);
   };
 
   const handleOtpSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    await verifyOTP(identifier, otp);
+    
+    try {
+      await verifyOTP(identifier, otp);
+    } catch (error) {
+      console.error("Error verifying OTP", error);
+    }
   };
 
   return (

@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { useNavigate } from "react-router-dom";
 
-// Extended User type to include additional profile information
+// Refined ExtendedUser type
 interface ExtendedUser extends User {
   full_name?: string;
   preferred_language?: string;
@@ -13,7 +13,7 @@ interface ExtendedUser extends User {
     district: string;
     state: string;
   };
-  profileImage?: string;
+  avatar_url?: string;
 }
 
 type AuthContextType = {
@@ -21,10 +21,11 @@ type AuthContextType = {
   user: ExtendedUser | null;
   signInWithEmail: (email: string) => Promise<void>;
   signInWithPhone: (phone: string) => Promise<void>;
-  verifyOTP: (phone: string, token: string) => Promise<void>;
+  verifyOTP: (identifier: string, token: string) => Promise<void>;
   updateUserProfile: (profileData: Partial<ExtendedUser>) => Promise<void>;
   logout: () => Promise<void>;
   isLoading: boolean;
+  isAuthenticated: boolean;
 };
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -36,14 +37,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const { toast } = useToast();
   const navigate = useNavigate();
 
+  // Compute isAuthenticated based on session
+  const isAuthenticated = !!session;
+
   useEffect(() => {
-    // Set up auth state listener
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       async (event, currentSession) => {
         setSession(currentSession);
         
         if (currentSession?.user) {
-          // Fetch additional profile data
           const { data: profileData, error: profileError } = await supabase
             .from('profiles')
             .select('*')
@@ -55,7 +57,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             full_name: profileData?.full_name,
             preferred_language: profileData?.preferred_language,
             location: profileData?.location,
-            profileImage: profileData?.avatar_url
+            avatar_url: profileData?.avatar_url
           };
 
           setUser(extendedUser);
@@ -73,7 +75,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
     );
 
-    // Check for existing session
     supabase.auth.getSession().then(({ data: { session: currentSession } }) => {
       setSession(currentSession);
       setIsLoading(false);
@@ -132,12 +133,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  const verifyOTP = async (phoneOrEmail: string, token: string) => {
+  const verifyOTP = async (identifier: string, token: string) => {
     try {
+      const method = identifier.includes('@') ? 'email' : 'phone';
+      
       const { error } = await supabase.auth.verifyOtp({
-        [phoneOrEmail.includes('@') ? 'email' : 'phone']: phoneOrEmail,
+        [method]: identifier,
         token,
-        type: phoneOrEmail.includes('@') ? 'email' : 'sms'
+        type: method === 'email' ? 'email' : 'sms'
       });
       
       if (error) throw error;
@@ -165,7 +168,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           full_name: profileData.full_name,
           preferred_language: profileData.preferred_language,
           location: profileData.location,
-          avatar_url: profileData.profileImage
+          avatar_url: profileData.avatar_url
         })
         .eq('id', user.id);
 
@@ -216,6 +219,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         updateUserProfile,
         logout,
         isLoading,
+        isAuthenticated,
       }}
     >
       {children}

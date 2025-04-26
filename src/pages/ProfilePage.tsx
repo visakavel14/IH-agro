@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { User, Settings, LogOut, Edit, ChevronRight, HelpCircle, Bell, Languages } from "lucide-react";
@@ -14,16 +15,16 @@ import { useToast } from "@/components/ui/use-toast";
 
 const ProfilePage: React.FC = () => {
   const navigate = useNavigate();
-  const { user, logout, updateUser } = useAuth();
+  const { user, logout, updateUserProfile } = useAuth();
   const { toast } = useToast();
   
-  const [language, setLanguage] = useState(user?.preferredLanguage || "english");
+  const [language, setLanguage] = useState(user?.preferred_language || "english");
 
   const handleLanguageChange = (value: string) => {
     setLanguage(value as "english" | "tamil");
     
     if (user) {
-      updateUser({ preferredLanguage: value as "english" | "tamil" });
+      updateUserProfile({ preferred_language: value });
       toast({
         title: "Language updated",
         description: `Language preference set to ${value === "english" ? "English" : "Tamil"}`,
@@ -33,10 +34,6 @@ const ProfilePage: React.FC = () => {
   
   const handleLogout = () => {
     logout();
-    toast({
-      title: "Logged out",
-      description: "You have been logged out successfully",
-    });
     navigate("/");
   };
 
@@ -68,13 +65,13 @@ const ProfilePage: React.FC = () => {
             <div className="flex items-center space-x-4">
               <Avatar className="h-20 w-20 border-4 border-agro-green">
                 <AvatarFallback className="text-xl bg-agro-green text-white">
-                  {user?.name ? user.name.charAt(0).toUpperCase() : "U"}
+                  {user?.full_name ? user.full_name.charAt(0).toUpperCase() : "U"}
                 </AvatarFallback>
-                {user?.profileImage && <AvatarImage src={user.profileImage} alt={user.name} />}
+                {user?.avatar_url && <AvatarImage src={user.avatar_url} alt={user.full_name} />}
               </Avatar>
               
               <div className="flex-1">
-                <h2 className="text-xl font-bold">{user?.name || "Guest User"}</h2>
+                <h2 className="text-xl font-bold">{user?.full_name || "Guest User"}</h2>
                 <p className="text-gray-600">{user?.email || "Not logged in"}</p>
                 {user?.location && (
                   <p className="text-sm text-gray-500 mt-1">
