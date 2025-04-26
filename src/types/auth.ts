@@ -22,3 +22,18 @@ export interface OtpFormProps {
   identifier: string;
   onSubmit: (otp: string) => Promise<void>;
 }
+
+export interface AuthState {
+  session: Session | null;
+  user: ExtendedUser | null;
+  isLoading: boolean;
+  isAuthenticated: boolean;
+}
+
+export interface AuthContextType extends AuthState {
+  signInWithEmail: (email: string) => Promise<void>;
+  signInWithPhone: (phone: string) => Promise<void>;
+  verifyOTP: (identifier: string, token: string) => Promise<void>;
+  updateUserProfile: (profileData: Partial<ExtendedUser>) => Promise<void>;
+  logout: () => Promise<void>;
+}

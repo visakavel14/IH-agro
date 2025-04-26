@@ -26,7 +26,7 @@ export const useAuthState = () => {
             ...currentSession.user,
             full_name: profileData?.full_name,
             preferred_language: profileData?.preferred_language,
-            location: profileData?.location as Location,
+            location: profileData?.location as { district: string; state: string } | undefined,
             avatar_url: profileData?.avatar_url
           };
 
