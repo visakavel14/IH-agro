@@ -106,14 +106,14 @@ const Dashboard: React.FC = () => {
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-2xl font-bold text-gray-800">
-              Hi, {user?.name || "Farmer"}
+              Hi, {user?.full_name || "Farmer"}
             </h2>
             <p className="text-gray-600">Welcome back to your farm assistant</p>
           </div>
           
           <Avatar className="h-12 w-12 border-2 border-agro-green">
             <AvatarFallback className="bg-agro-green text-white">
-              {user?.name ? user.name.charAt(0).toUpperCase() : "F"}
+              {user?.full_name ? user.full_name.charAt(0).toUpperCase() : "F"}
             </AvatarFallback>
           </Avatar>
         </div>

@@ -1,39 +1,32 @@
 
 import React, { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Label } from "@/components/ui/label";
 import { useAuth } from "@/contexts/AuthContext";
-import { Phone, Mail } from "lucide-react";
+import AuthForm from "@/components/auth/AuthForm";
+import OtpForm from "@/components/auth/OtpForm";
 
 const Auth = () => {
   const { signInWithPhone, signInWithEmail, verifyOTP } = useAuth();
   const [identifier, setIdentifier] = useState("");
-  const [otp, setOtp] = useState("");
   const [showOtpInput, setShowOtpInput] = useState(false);
   const [authType, setAuthType] = useState<'phone' | 'email'>('phone');
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    
+  const handleInitialSubmit = async (submittedIdentifier: string) => {
     try {
+      setIdentifier(submittedIdentifier);
       if (authType === 'phone') {
-        await signInWithPhone(identifier);
+        await signInWithPhone(submittedIdentifier);
       } else {
-        await signInWithEmail(identifier);
+        await signInWithEmail(submittedIdentifier);
       }
-      
       setShowOtpInput(true);
     } catch (error) {
       console.error("Error sending OTP", error);
     }
   };
 
-  const handleOtpSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    
+  const handleOtpSubmit = async (otp: string) => {
     try {
       await verifyOTP(identifier, otp);
     } catch (error) {
@@ -59,51 +52,15 @@ const Auth = () => {
             </TabsList>
 
             {!showOtpInput ? (
-              <form onSubmit={handleSubmit} className="space-y-4 mt-4">
-                <div className="space-y-2">
-                  <Label htmlFor="identifier">
-                    {authType === 'phone' ? 'Phone Number' : 'Email Address'}
-                  </Label>
-                  <Input
-                    id="identifier"
-                    type={authType === 'phone' ? 'tel' : 'email'}
-                    placeholder={authType === 'phone' ? '+91 1234567890' : 'you@example.com'}
-                    value={identifier}
-                    onChange={(e) => setIdentifier(e.target.value)}
-                    required
-                  />
-                </div>
-                <Button type="submit" className="w-full">
-                  {authType === 'phone' ? (
-                    <>
-                      <Phone className="w-4 h-4 mr-2" />
-                      Send Phone OTP
-                    </>
-                  ) : (
-                    <>
-                      <Mail className="w-4 h-4 mr-2" />
-                      Send Email OTP
-                    </>
-                  )}
-                </Button>
-              </form>
+              <AuthForm 
+                type={authType} 
+                onSubmit={handleInitialSubmit} 
+              />
             ) : (
-              <form onSubmit={handleOtpSubmit} className="space-y-4 mt-4">
-                <div className="space-y-2">
-                  <Label htmlFor="otp">Enter OTP</Label>
-                  <Input
-                    id="otp"
-                    type="text"
-                    placeholder="Enter OTP"
-                    value={otp}
-                    onChange={(e) => setOtp(e.target.value)}
-                    required
-                  />
-                </div>
-                <Button type="submit" className="w-full">
-                  Verify OTP
-                </Button>
-              </form>
+              <OtpForm 
+                identifier={identifier} 
+                onSubmit={handleOtpSubmit}
+              />
             )}
           </Tabs>
         </CardContent>
